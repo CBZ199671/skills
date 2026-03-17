@@ -60,7 +60,7 @@ for stat in snap2.compare_to(snap1, "lineno")[:10]:
 
 - Micro-benchmark helper:
 ```bash
-python /Users/tcztzy/.codex/skills/python-performance-tuning/scripts/benchmark_snippet.py \
+python "${CODEX_HOME:-$HOME/.codex}/skills/python-performance-tuning/scripts/benchmark_snippet.py" \
   --stmt "sorted(data)" \
   --setup "import random; data=[random.randint(0, 10_000) for _ in range(10_000)]"
 ```

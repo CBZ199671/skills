@@ -1,0 +1,4 @@
+interface:
+  display_name: "Latex to Word"
+  short_description: "Help with Latex to Word tasks"
+  default_prompt: "管理或转换该 skill。请先说明目标 skill 名称、来源（curated/GitHub/本地）和期望操作。"

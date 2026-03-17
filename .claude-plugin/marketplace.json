@@ -76,7 +76,7 @@
     },
     {
       "name": "doc",
-      "description": "Use when the task involves reading, creating, or editing `.docx` documents, especially when formatting or layout fidelity matters; prefer `python-docx` plus the bundled `scripts/render_docx.py` for visual checks.",
+      "description": "Use when the task involves reading, creating, or editing `.docx` documents, especially when formatting or layout fidelity matters; prefer the shared docs runtime plus the bundled render helper for visual checks.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -111,6 +111,24 @@
       ]
     },
     {
+      "name": "gh-fix-ci",
+      "description": "Use when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, summarize failure context, draft a fix plan, and implement only after explicit approval. Treat external providers (for example Buildkite) as out of scope and report only the details URL.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/gh-fix-ci"
+      ]
+    },
+    {
+      "name": "huggingface-suite",
+      "description": "Hugging Face Hub / datasets / training / evaluation / tracking / Gradio 的统一入口（vendored）。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/huggingface-suite"
+      ]
+    },
+    {
       "name": "idea-to-markdown",
       "description": "Convert idea JSON into a structured idea.md (optionally embedding a code snippet).",
       "source": "./",
@@ -138,12 +156,66 @@
       ]
     },
     {
+      "name": "linear",
+      "description": "Manage issues, projects & team workflows in Linear.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/linear"
+      ]
+    },
+    {
       "name": "nix",
       "description": "Explain, write, and debug Nix expression language + common Nix workflows (flakes, nix CLI, nixpkgs).",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/nix"
+      ]
+    },
+    {
+      "name": "notion-knowledge-capture",
+      "description": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/notion-knowledge-capture"
+      ]
+    },
+    {
+      "name": "notion-meeting-intelligence",
+      "description": "Prepare meeting materials with Notion context and Codex research; use when gathering context, drafting agendas/pre-reads, and tailoring materials to attendees.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/notion-meeting-intelligence"
+      ]
+    },
+    {
+      "name": "notion-research-documentation",
+      "description": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/notion-research-documentation"
+      ]
+    },
+    {
+      "name": "notion-spec-to-implementation",
+      "description": "Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans + tasks from them.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/notion-spec-to-implementation"
+      ]
+    },
+    {
+      "name": "openai-docs",
+      "description": "Use when the user asks how to build with OpenAI products or APIs and needs up-to-date official documentation with citations (for example: Codex, Responses API, Chat Completions, Apps SDK, Agents SDK, Realtime, model capabilities or limits); prioritize OpenAI docs MCP tools and restrict any fallback browsing to official OpenAI domains.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/openai-docs"
       ]
     },
     {
@@ -166,7 +238,7 @@
     },
     {
       "name": "pdf",
-      "description": "Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`, `pdfplumber`, and `pypdf` for generation and extraction.",
+      "description": "Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer the shared docs runtime plus the bundled render helper for visual checks.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -201,12 +273,30 @@
       ]
     },
     {
+      "name": "pytorch-lightning",
+      "description": "Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement data pipelines, callbacks, logging (W&B, TensorBoard), distributed training (DDP, FSDP, DeepSpeed), for scalable neural network training.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pytorch-lightning"
+      ]
+    },
+    {
       "name": "research-ideation-novelty-check",
       "description": "Generate and refine research ideas and run a lightweight novelty sanity-check using Semantic Scholar.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/research-ideation-novelty-check"
+      ]
+    },
+    {
+      "name": "research-suite",
+      "description": "科研写作、EDA、统计分析、可视化统一入口（vendored）。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/research-suite"
       ]
     },
     {
@@ -243,6 +333,15 @@
       "strict": false,
       "skills": [
         "./skills/skill-management"
+      ]
+    },
+    {
+      "name": "skill-manager",
+      "description": "管理 Codex skills：盘点/安装/更新/定制（语言与命令风格），以及将 Claude Code 的 skill（通常位于 ~/.claude/skills）转换为 Codex skill（~/.codex/skills），包括清理不兼容 frontmatter、替换常见占位符并生成 agents/openai.yaml。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-manager"
       ]
     },
     {
@@ -288,6 +387,24 @@
       "strict": false,
       "skills": [
         "./skills/writeup-normal"
+      ]
+    },
+    {
+      "name": "wsl-fs",
+      "description": "Use when the task needs to work with projects stored in the WSL Linux filesystem, including path translation, entering a distro, finding repos under /home, and running build or git commands in WSL instead of on Windows.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/wsl-fs"
+      ]
+    },
+    {
+      "name": "yeet",
+      "description": "Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`).",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/yeet"
       ]
     },
     {

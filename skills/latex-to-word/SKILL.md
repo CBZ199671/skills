@@ -2,14 +2,19 @@
 name: latex-to-word
 description: "将 LaTeX (.tex) 文件转换为 Word (.docx) 格式。通过自动预处理解决 pandoc 对自定义命令、tabularx、resizebox 等的兼容性问题，最大限度减少后续手动调整。"
 ---
-
 # LaTeX → Word (.docx) 转换
+
+## Codex 使用说明
+- 期望参数：<tex-file-path>
+- Codex 不会自动注入 `$ARGUMENTS`；请在对话中明确提供路径/参数，或直接写入命令。
+- 已移除 Claude 专用 frontmatter：argument-hint、disable-model-invocation
+- 在 PowerShell 环境中，优先使用 `Get-Command` 替代 `which`。
 
 将用户指定的 `.tex` 文件转换为 `.docx`，通过预处理 + pandoc 流水线，最大限度保留内容结构并减少手动调整。
 
 ## 输入
 
-- `$ARGUMENTS`：要转换的 `.tex` 文件路径（相对或绝对均可）
+- `用户提供的参数`：要转换的 `.tex` 文件路径（相对或绝对均可）
 
 ## 前置检查
 

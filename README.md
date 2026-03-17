@@ -8,12 +8,39 @@ This repository keeps installable Agent Skills under a single [`skills/`](./skil
 - [`skills/.system/`](./skills/.system): system-level helper skills
 - [`skills/<skill-name>/`](./skills): user-installable skills
 
+## Install All Skills
+
+Install every public skill from GitHub in one step:
+
+```bash
+python3 -c "import urllib.request; exec(compile(urllib.request.urlopen('https://raw.githubusercontent.com/CBZ199671/skills/master/scripts/install_all_from_github.py').read().decode('utf-8'), 'install_all_from_github.py', 'exec'), {'__name__': '__main__'})"
+```
+
+On Windows PowerShell:
+
+```powershell
+python -c "import urllib.request; exec(compile(urllib.request.urlopen('https://raw.githubusercontent.com/CBZ199671/skills/master/scripts/install_all_from_github.py').read().decode('utf-8'), 'install_all_from_github.py', 'exec'), {'__name__': '__main__'})"
+```
+
+The installer skips skills that already exist in `~/.codex/skills`. Clone the repo and run `python3 scripts/install_all_from_github.py --overwrite` if you want to refresh an existing local install.
+
+## Install Selected Skills
+
+Codex's bundled `skill-installer` can also install individual skills directly from this repo:
+
+```bash
+python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo CBZ199671/Skills \
+  --ref master \
+  --path skills/linear skills/research-suite skills/skill-manager
+```
+
 ## Local Usage
 
-Point your local skill roots at this directory:
+If you want this repository itself to be your skill root, point your local skill directories at `skills/` inside your clone:
 
-- `~/.codex/skills -> /Users/tcztzy/skills/skills`
-- `~/.claude/skills -> /Users/tcztzy/skills/skills`
+- `~/.codex/skills -> ~/workspace/Skills/skills`
+- `~/.claude/skills -> ~/workspace/Skills/skills`
 
 That keeps runtime lookup paths stable, for example:
 
